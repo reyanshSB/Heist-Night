@@ -1,0 +1,12 @@
+# Render reads this file to set up the site.
+services:
+  - type: web
+    name: heist-night
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: node server/index.js
+    healthCheckPath: /api/info
+    envVars:
+      - key: DATABASE_URL
+        sync: false # Render asks for this. Never write it in this file.
